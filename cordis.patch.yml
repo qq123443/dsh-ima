@@ -1,0 +1,9 @@
+# local-ima bundle patch
+#
+# 宿主半（lib/index.js）：注册 ima 工具和 /api/local-ima/* 同源路由
+# 浏览器半（lib/client.js）：侧边栏入口与主区面板
+# 两半共用这一行。
+
+- insert:
+    - id: local-ima
+      name: '@local/dsh-ima'

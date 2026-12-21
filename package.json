@@ -1,0 +1,60 @@
+{
+  "name": "@local/dsh-ima",
+  "version": "1.0.0",
+  "private": true,
+  "description": "我的 ima 知识库：DeepSeek Harness 个人插件，浏览、搜索、上传、读取并预览 ima 知识库。",
+  "main": "lib/index.js",
+  "icon": "assets/logo-256.png",
+  "author": "local",
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-locale"
+      ],
+      "platform": "web"
+    }
+  },
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "assets",
+    "build",
+    "test",
+    "cordis.patch.yml",
+    "dsh-plugin.naming.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0",
+    "dsh": ">=0.2.0-rc.1"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "ima",
+    "knowledge-base",
+    "personal"
+  ],
+  "scripts": {
+    "build": "node build/build.mjs",
+    "test": "node test/verify.mjs",
+    "verify": "node test/verify.mjs"
+  },
+  "devDependencies": {
+    "@open-file-viewer/core": "1.0.0",
+    "esbuild": "^0.24.0"
+  }
+}

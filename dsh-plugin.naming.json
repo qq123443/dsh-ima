@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "policy": "dsh-plugin-naming/v1",
+  "plugin": {
+    "namespace": "local",
+    "name": "ima",
+    "coordinate": "local/ima",
+    "packageName": "@local/dsh-ima"
+  },
+  "names": {
+    "pluginNames": [
+      "local-ima"
+    ],
+    "loaderIds": [
+      "local-ima"
+    ],
+    "services": [],
+    "tools": [
+      "ima_list_knowledge_bases",
+      "ima_list_kb_files",
+      "ima_read_file",
+      "ima_upload_file",
+      "ima_add_url",
+      "ima_search_knowledge_bases",
+      "ima_search_files"
+    ],
+    "commands": [],
+    "skills": [],
+    "skillProviders": [],
+    "events": [],
+    "settingsNamespaces": [],
+    "routes": [
+      {
+        "kind": "prefix",
+        "path": "/api/local-ima"
+      }
+    ]
+  }
+}
