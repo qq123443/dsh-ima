@@ -41,7 +41,8 @@ check('single plugin name', naming.names.pluginNames.length === 1 && naming.name
 check('route namespace isolated', naming.names.routes.length === 1 && naming.names.routes[0].path === '/api/local-ima');
 check('patch targets local-ima row', patch.includes('id: local-ima') && patch.includes("name: '@local/dsh-ima'"));
 check('host plugin name is local-ima', /name:\s*'local-ima'/.test(host));
-check('tool output schema is valid JSON Schema', host.includes("required: ['text']") && !/text:\s*\{\s*type:\s*'string',\s*required:\s*true/.test(host));
+// dsh-tools 的 defineTool 使用 value-schema DSL：对象必填标在属性上，不接受顶层 required。
+check('tool output schema uses dsh-tools DSL', /properties:\s*\{\s*text:\s*\{\s*type:\s*'string',\s*required:\s*true/.test(host) && !host.includes("required: ['text']"));
 check('host only registers local route prefix', host.includes("'/api/local-ima'") && !host.includes('/api/ima'));
 check('client bundle is loaded by new package id', client.includes("id: '@local/dsh-ima'") || client.includes('id: "@local/dsh-ima"'));
 check('client bundle has local panel identity', client.includes('local-ima') && !client.includes('ik-dsh-ima'));
